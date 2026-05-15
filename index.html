@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IdeaSpark — Crazy Marketing Ideas Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- GRID BACKGROUND -->
+  <div class="grid-bg"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">Idea<em>Spark</em></span>
+    </div>
+    <nav class="nav">
+      <a href="#how">How It Works</a>
+      <a href="#examples">Examples</a>
+      <span id="keyStatus" onclick="openKeyModal()" style="cursor:pointer;font-size:.82rem;font-family:'Space Mono',monospace;color:var(--orange);">⚠️ No API key</span>
+      <a href="#chat" class="nav-cta">Get Ideas →</a>
+    </nav>
+  </header>
+
+  <!-- API KEY MODAL -->
+  <div id="keyModal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+    <div style="background:#0c1120;border:1px solid rgba(0,245,212,.3);border-radius:16px;padding:2.5rem;width:90%;max-width:480px;box-shadow:0 0 60px rgba(0,245,212,.15);">
+      <div style="font-family:'Space Mono',monospace;font-size:.72rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;">// Groq API Key</div>
+      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:.5rem;">Enter your API Key</h3>
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6;">Get a free key at <a href="https://console.groq.com" target="_blank" style="color:var(--cyan);">console.groq.com</a>. Stored only in your browser — never on our servers.</p>
+      <input id="keyInput" type="password" placeholder="gsk_..." style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(0,245,212,.2);border-radius:8px;padding:.85rem 1rem;color:var(--text);font-family:'Space Mono',monospace;font-size:.9rem;outline:none;margin-bottom:1rem;" />
+      <div style="display:flex;gap:.8rem;">
+        <button onclick="saveKey()" style="flex:1;background:linear-gradient(135deg,var(--cyan),var(--electric));border:none;border-radius:8px;padding:.85rem;color:#fff;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;">Save Key</button>
+        <button onclick="closeKeyModal()" style="padding:.85rem 1.2rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text-muted);font-family:'Syne',sans-serif;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">AI-Powered Marketing Brain</div>
+    <h1 class="hero-title">
+      Marketing Ideas<br/>
+      So <span class="glitch" data-text="Insane">Insane</span><br/>
+      They Actually Work
+    </h1>
+    <p class="hero-sub">Tell us about your business. We'll generate wild, tested, and out-of-this-world marketing campaigns — tailored to your brand.</p>
+    <a href="#chat" class="hero-btn">
+      <span>Spark My Ideas</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Campaign Templates</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Idea Modes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Possibilities</span></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-label">// How It Works</div>
+    <h2 class="section-title">Three steps to<br/>campaign glory</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🏢</div>
+        <h3>Describe Your Biz</h3>
+        <p>Tell us your industry, target audience, budget range, and what you're trying to achieve.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎯</div>
+        <h3>Pick Your Vibe</h3>
+        <p>Choose from Crazy, Out of This World, Tested & Proven, or Sneaky Genius idea modes.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3>Get Your Ideas</h3>
+        <p>Receive a tailored campaign concept with execution steps, budget estimate, and viral potential score.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEA MODE CARDS -->
+  <section class="modes" id="modes">
+    <div class="section-label">// Idea Modes</div>
+    <h2 class="section-title">Choose your<br/>chaos level</h2>
+    <div class="mode-cards">
+      <div class="mode-card mode-crazy">
+        <div class="mode-badge">🔥 CRAZY</div>
+        <h3>Bat-Sh*t Crazy</h3>
+        <p>Ideas that make people stop scrolling and question reality. High risk, insane reward.</p>
+        <ul>
+          <li>Guerrilla stunts</li>
+          <li>Shock-value campaigns</li>
+          <li>Viral moments</li>
+        </ul>
+        <div class="mode-example">Example: Red Bull space jump, Burger King moldy whopper</div>
+      </div>
+      <div class="mode-card mode-space">
+        <div class="mode-badge">🛸 COSMIC</div>
+        <h3>Out of This World</h3>
+        <p>Campaigns so imaginative people can't stop talking about them. Literally otherworldly.</p>
+        <ul>
+          <li>Immersive experiences</li>
+          <li>Tech-driven stunts</li>
+          <li>Reality-bending activations</li>
+        </ul>
+        <div class="mode-example">Example: Airbnb on the Great Wall, NASA collab campaigns</div>
+      </div>
+      <div class="mode-card mode-tested">
+        <div class="mode-badge">✅ PROVEN</div>
+        <h3>Tested & Unique</h3>
+        <p>Unconventional ideas with a strong track record. Creative, but you know they convert.</p>
+        <ul>
+          <li>Referral hacks</li>
+          <li>UGC campaigns</li>
+          <li>Underdog stunts</li>
+        </ul>
+        <div class="mode-example">Example: Dollar Shave Club video, Ice Bucket Challenge</div>
+      </div>
+      <div class="mode-card mode-sneaky">
+        <div class="mode-badge">🕵️ SNEAKY</div>
+        <h3>Sneaky Genius</h3>
+        <p>Low-budget, high-impact strategies hiding in plain sight. Smart beats expensive every time.</p>
+        <ul>
+          <li>Ambush marketing</li>
+          <li>Piggyback campaigns</li>
+          <li>Newsjacking</li>
+        </ul>
+        <div class="mode-example">Example: Wendy's Twitter roasts, IKEA Balenciaga parody</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT SECTION -->
+  <section class="chat-section" id="chat">
+    <div class="section-label">// AI Idea Generator</div>
+    <h2 class="section-title">Tell us about<br/>your business</h2>
+
+    <div class="chat-container">
+      <!-- SIDEBAR: Mode Selector -->
+      <div class="chat-sidebar">
+        <div class="sidebar-title">Choose Idea Mode</div>
+        <div class="mode-select-list">
+          <label class="mode-radio" data-mode="crazy">
+            <input type="radio" name="ideaMode" value="crazy" checked />
+            <span class="mode-radio-icon">🔥</span>
+            <span class="mode-radio-label">Bat-Sh*t Crazy</span>
+          </label>
+          <label class="mode-radio" data-mode="cosmic">
+            <input type="radio" name="ideaMode" value="cosmic" />
+            <span class="mode-radio-icon">🛸</span>
+            <span class="mode-radio-label">Out of This World</span>
+          </label>
+          <label class="mode-radio" data-mode="tested">
+            <input type="radio" name="ideaMode" value="tested" />
+            <span class="mode-radio-icon">✅</span>
+            <span class="mode-radio-label">Tested & Unique</span>
+          </label>
+          <label class="mode-radio" data-mode="sneaky">
+            <input type="radio" name="ideaMode" value="sneaky" />
+            <span class="mode-radio-icon">🕵️</span>
+            <span class="mode-radio-label">Sneaky Genius</span>
+          </label>
+        </div>
+
+        <div class="sidebar-info">
+          <div class="sidebar-info-title">What to include:</div>
+          <ul>
+            <li>Your industry / niche</li>
+            <li>Target audience</li>
+            <li>Budget range</li>
+            <li>Goal (awareness, sales, etc.)</li>
+            <li>Location / market</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHAT WINDOW -->
+      <div class="chat-window">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg bot">
+            <div class="chat-avatar">⚡</div>
+            <div class="chat-bubble">
+              <strong>IdeaSpark here!</strong> I've studied hundreds of the wildest marketing campaigns ever run — from Red Bull's space jump to guerrilla street stunts that went viral overnight.<br/><br/>
+              Tell me about your business and I'll generate a campaign idea that fits your selected mode. Be as detailed as possible — the crazier the context, the better the idea! 🔥
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-mode-indicator" id="modeIndicator">
+            <span id="modeEmoji">🔥</span>
+            <span id="modeName">Bat-Sh*t Crazy Mode</span>
+          </div>
+          <div class="chat-input-row">
+            <textarea 
+              id="userInput" 
+              class="chat-input" 
+              placeholder="e.g. I run a small pizza shop in Karachi targeting 18-30 year olds, budget around Rs. 50k, want maximum local buzz..."
+              rows="3"
+            ></textarea>
+            <button class="chat-send" id="sendBtn" onclick="sendMessage()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES TICKER -->
+  <section class="examples" id="examples">
+    <div class="section-label">// Campaign Inspiration</div>
+    <h2 class="section-title">Campaigns that<br/>changed the game</h2>
+    <div class="examples-grid">
+      <div class="ex-card">
+        <div class="ex-badge">🔥 Crazy</div>
+        <h4>Red Bull Stratos</h4>
+        <p>Sent Felix Baumgartner to space to skydive back to Earth. 8M+ live viewers. Product? An energy drink.</p>
+        <div class="ex-result">↗ 7% global sales increase</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-badge">🛸 Cosmic</div>
+        <h4>Airbnb Great Wall</h4>
+        <p>Listed an actual room inside China's Great Wall on Airbnb. Press coverage worth millions. Budget? Almost zero.</p>
+        <div class="ex-result">↗ 100M+ impressions</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-badge">✅ Proven</div>
+        <h4>Dollar Shave Club</h4>
+        <p>A $4,500 video mocking the razor industry. Signed 12,000 subscribers in 48 hours. Acquired for $1B.</p>
+        <div class="ex-result">↗ 12k subs in 48hrs</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-badge">🕵️ Sneaky</div>
+        <h4>Wendy's Twitter Roasts</h4>
+        <p>Turned their social media into a roast machine. Competitors, fans, everyone. Zero ad spend. Max engagement.</p>
+        <div class="ex-result">↗ #1 fast food Twitter</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-badge">🔥 Crazy</div>
+        <h4>Burger King Moldy Whopper</h4>
+        <p>Showed a decomposing burger over 34 days to prove no preservatives. Disgusting. Brilliant. Award-winning.</p>
+        <div class="ex-result">↗ 8.4B media impressions</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-badge">🛸 Cosmic</div>
+        <h4>IKEA Space10</h4>
+        <p>Created a full life-on-Mars habitat concept store. Made people imagine IKEA furniture in space colonies.</p>
+        <div class="ex-result">↗ Viral in 43 countries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">⚡ IdeaSpark</div>
+    <p class="footer-tagline">Powered by AI. Fueled by creative chaos.</p>
+    <p class="footer-note">Built for marketers, founders, and chaos agents who refuse to be boring.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
